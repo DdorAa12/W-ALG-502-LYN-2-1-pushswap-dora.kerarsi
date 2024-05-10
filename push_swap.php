@@ -55,7 +55,7 @@
 // }
 // bublesort(str_split($argv[1]));
 
-function mediane($tab)
+function order($tab)
 {
     $mediane = [];
     foreach ($tab as $v) {
@@ -86,7 +86,7 @@ function position($arr, $v)
     }
 }
 
-function findpivot($tab, $medianne)
+function sortin($tab, $medianne)
 {
 
     $la = $tab;
@@ -111,10 +111,9 @@ function findpivot($tab, $medianne)
 
 }
 
-
-
-$med = mediane([7, 8, 9, 6, 0, 1, 2]);
-print_r($med);
-list($la, $lb) = findpivot([7, 8, 9, 6, 0, 1, 2], $med);
-// print_r($la);
-// print_r($lb);
+array_shift($argv);
+$tab = $argv;
+print_r($tab);
+list($la, $lb) = sortin($tab, order($tab));
+print_r($la);
+print_r($lb);
