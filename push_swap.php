@@ -54,28 +54,18 @@
 //     print_r($la);
 // }
 // bublesort(str_split($argv[1]));
-
-function order($tab)
+function verif($tab)
 {
-    $mediane = [];
-    foreach ($tab as $v) {
-        $bigger = 0;
-        $smaller = 0;
-        foreach ($tab as $comp) {
-            if ($v != $comp && $v > $comp) {
-                $bigger++;
-            } elseif ($v != $comp && $v < $comp) {
-                $smaller++;
-
-            }
-        }
-        $mediane[$v] = [$bigger, $smaller];
-
+    if (count($tab) <= 1) {
+        return false;
     }
-    return $mediane;
+    foreach ($tab as $v) {
+        if ($v >= 10) {
+            return false;
+        }
+    }
+    return true;
 }
-
-
 function position($arr, $v)
 {
     $c = count($arr) / 2;
@@ -84,6 +74,32 @@ function position($arr, $v)
     } else {
         return 'end';
     }
+}
+function order($tab)
+{
+    $mediane = [];
+
+    foreach ($tab as $v) {
+        $bigger = 0;
+        $smaller = 0;
+        foreach ($tab as $comp) {
+            if ($v != $comp && $v > $comp) {
+                $bigger++;
+            } elseif ($v != $comp && $v < $comp) {
+                $smaller++;
+            }
+
+        }
+
+        foreach ($mediane as $key => $value) {
+            if ($value[0] == $v) {
+                $bigger++;
+            }
+        }
+        $mediane[$bigger] = $v;
+
+    }
+    return $mediane;
 }
 
 function sortin($tab, $medianne)
@@ -94,18 +110,17 @@ function sortin($tab, $medianne)
     $order = 0;
     $count = count($la);
     while ($order != $count) {
-        if ($medianne[$la[0]][0] == $order) {
+        $first = $la[0][0];
+        if ($first == $medianne[$order]) {
             $order++;
             $s = array_shift($la);
             array_push($lb, $s);
-
+            echo 'pb ';
         } else {
             $s = array_shift($la);
             array_push($la, $s);
+            echo 'rra ';
         }
-        // print_r($la);
-        print_r($lb);
-        echo 'yes' . $order . $count;
     }
     return array($la, $lb);
 
@@ -113,7 +128,11 @@ function sortin($tab, $medianne)
 
 array_shift($argv);
 $tab = $argv;
-print_r($tab);
-list($la, $lb) = sortin($tab, order($tab));
-print_r($la);
-print_r($lb);
+if (verif($tab)) {
+    order($tab);
+    list($la, $lb) = sortin($tab, order($tab));
+    print_r($la);
+    print_r($lb);
+}else{
+    echo PHP_EOL;
+};
